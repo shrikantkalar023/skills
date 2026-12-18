@@ -6,11 +6,12 @@ Agent skills for research and engineering, packaged as the `shrikant` plugin for
 
 Models from frontier labs can refuse or omit legitimate research on security, vulnerability patching, scraping, and other sensitive technical topics. That can leave practical questions unanswered.
 
-This skill asks models from different labs independently, checks their claims against sources, and combines the useful findings. One model's refusal does not stop the research. Agreement alone does not make an answer correct.
+The research skill asks models from different labs independently, checks their claims against sources, and combines the useful findings. One model's refusal does not stop the research. Agreement alone does not make an answer correct.
 
 ## Skills
 
 - [research](skills/research/SKILL.md). Research with DeepSeek, Opus, Astra, Sol, and GLM in parallel. Combine verified findings and report refusals, failures, and confirmed model changes.
+- [cleanup](skills/cleanup/SKILL.md). Clean up after a finished task. Remove worktrees, branches, temporary files, processes, and credentials the task made. Report what is kept and why.
 
 ## Install
 
@@ -35,15 +36,15 @@ git clone https://github.com/shrikantkalar023/skills
 bash skills/scripts/install-cursor.sh
 ```
 
-The script installs the local plugin and a `shrikant:research` alias for Cursor and T3's skill menu. Re-run it to update. It stops if the installed clone has local changes.
+The script installs the local plugin and a `shrikant:<skill>` alias per skill for Cursor and T3's skill menu. Re-run it to update. It stops if the installed clone has local changes.
 
 Start a new agent session after installation.
 
 ## Use
 
-Claude Code and Cursor: `/shrikant:research <question>`. Codex: `$shrikant:research <question>`. In T3, select `shrikant:research` from the slash menu with any of the three providers.
+Claude Code and Cursor: `/shrikant:research <question>` or `/shrikant:cleanup`. Codex: `$shrikant:research <question>` or `$shrikant:cleanup`. In T3, select the skill from the slash menu with any of the three providers.
 
-Requires an agent that can delegate to the listed models. T3 Code is supported. Model access depends on your configured providers.
+Research requires an agent that can delegate to the listed models. T3 Code is supported. Model access depends on your configured providers.
 
 ## Customize
 

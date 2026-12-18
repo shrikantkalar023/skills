@@ -2,7 +2,6 @@
 set -euo pipefail
 
 plugin_dir="${HOME}/.cursor/plugins/local/shrikant"
-alias_dir="${HOME}/.cursor/skills/shrikant:research"
 repo_url="https://github.com/shrikantkalar023/skills.git"
 
 if [[ -d "$plugin_dir/.git" ]]; then
@@ -13,15 +12,21 @@ else
   git clone "$repo_url" "$plugin_dir"
 fi
 
-mkdir -p "$alias_dir"
-cat > "$alias_dir/SKILL.md" <<EOF
+for skill_dir in "$plugin_dir"/skills/*/; do
+  skill="$(basename "$skill_dir")"
+  description="$(sed -n 's/^description: //p' "$skill_dir/SKILL.md" | head -n 1)"
+  alias_dir="${HOME}/.cursor/skills/shrikant:${skill}"
+  mkdir -p "$alias_dir"
+  cat > "$alias_dir/SKILL.md" <<EOF
 ---
-name: shrikant:research
-description: Run Shrikant's multi-model research skill.
+name: shrikant:${skill}
+description: ${description}
 disable-model-invocation: true
 ---
 
-Read \`$plugin_dir/skills/research/SKILL.md\` and follow it for the user's research request.
+Read \`${skill_dir}SKILL.md\` and follow it for the user's request.
 EOF
+  printf 'Installed /shrikant:%s alias.\n' "$skill"
+done
 
-printf 'Installed Cursor plugin and /shrikant:research alias. Start a new session.\n'
+printf 'Installed Cursor plugin. Start a new session.\n'
