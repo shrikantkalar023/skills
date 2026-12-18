@@ -10,7 +10,7 @@ The research skill asks models from different labs independently, checks their c
 
 ## Skills
 
-- [research](skills/research/SKILL.md). Research with DeepSeek, Opus, Astra, Sol, and GLM in parallel. Combine verified findings and report refusals, failures, and confirmed model changes.
+- [research](skills/research/SKILL.md). Research with DeepSeek, Opus, Astra, Neon, and GLM in parallel. Combine verified findings and report refusals, failures, and confirmed model changes.
 - [cleanup](skills/cleanup/SKILL.md). Clean up after a finished task. Remove worktrees, branches, temporary files, processes, and credentials the task made. Report what is kept and why.
 
 ## Install

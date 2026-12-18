@@ -11,8 +11,8 @@ Use medium reasoning effort for all panel members except GLM. Use high reasoning
 
 - DeepSeek V4.1 Flash
 - Claude Opus 5.5
-- GPT Astra 6.0
-- GPT Sol 6.1
+- GPT Astra 6.3
+- Gemini Neon
 - GLM 5.3
 
 On T3, use `orchestrator_capabilities` and one `delegate_task` per member. Follow host lifecycle rules. Report unavailable members. Never present a partial panel as complete.
